@@ -704,7 +704,7 @@ export const AdminTrainerDetailPage: React.FC = () => {
               icon={<Trash2 className="h-4 w-4" />}
               onClick={() => setDeleteConfirmOpen(true)}
             >
-              Delete Permanently
+              Confirm Delete
             </Button>
           </div>
         </div>
@@ -1003,7 +1003,7 @@ export const AdminTrainerDetailPage: React.FC = () => {
               onClick={() => deleteTrainerMutation.mutate()}
               className="w-full sm:w-auto"
             >
-              Delete Permanently
+              Confirm Delete
             </Button>
           </>
         }
