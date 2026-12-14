@@ -640,6 +640,7 @@ export const TrainerOnboardingPopup: React.FC<TrainerOnboardingPopupProps> = ({
                   label="Available From"
                   type="month"
                   required
+                  min={new Date().toISOString().slice(0, 7)}
                   value={availableFromMonth}
                   onChange={(e) => setAvailableFromMonth(e.target.value)}
                 />
@@ -647,7 +648,7 @@ export const TrainerOnboardingPopup: React.FC<TrainerOnboardingPopupProps> = ({
                   label="Available Until"
                   type="month"
                   required
-                  min={availableFromMonth}
+                  min={availableFromMonth || new Date().toISOString().slice(0, 7)}
                   value={availableToMonth}
                   onChange={(e) => setAvailableToMonth(e.target.value)}
                 />
