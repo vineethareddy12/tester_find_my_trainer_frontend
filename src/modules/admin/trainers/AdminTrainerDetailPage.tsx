@@ -704,7 +704,7 @@ export const AdminTrainerDetailPage: React.FC = () => {
               icon={<Trash2 className="h-4 w-4" />}
               onClick={() => setDeleteConfirmOpen(true)}
             >
-              Confirm Delete
+              Delete Permanently
             </Button>
           </div>
         </div>
