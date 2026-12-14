@@ -123,13 +123,20 @@ export const RegisterPage: React.FC = () => {
           <Input
             label="Phone Number"
             type="tel"
+            inputMode="numeric"
             autoComplete="tel"
             required={selectedRole === 'TRAINER'}
-            maxLength={32}
-            helperText="Use an Indian mobile number or include your country code."
-            placeholder="+91 98765 43210"
+            maxLength={10}
+            helperText="Enter a 10-digit mobile number."
+            placeholder="9876543210"
             error={errors.phone?.message}
-            {...register('phone')}
+            {...register('phone', {
+              onChange: (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+              },
+              validate: (val) =>
+                !val || /^\d{10}$/.test(val) || 'Phone number must be exactly 10 digits.',
+            })}
           />
         </div>
 

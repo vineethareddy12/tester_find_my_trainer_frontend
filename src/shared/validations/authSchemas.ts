@@ -8,7 +8,11 @@ const strongPassword = z
   .regex(/[0-9]/, 'Include at least one number');
 
 // Text, not a number: preserve the country prefix and any significant leading zero.
-const phoneField = z.string().trim().max(32, 'Phone number is too long').optional()
+const phoneField = z
+  .string()
+  .trim()
+  .refine((val) => !val || /^\d{10}$/.test(val), 'Phone number must be exactly 10 digits.')
+  .optional()
   .transform((value, ctx) => {
     if (!value) return undefined;
     const compact = value.replace(/[ ()-]/g, '');
