@@ -105,8 +105,8 @@ export const TrainerOnboardingPopup: React.FC<TrainerOnboardingPopupProps> = ({
 
   // Step 2: Mandatory Skills
   const [selectedSkillId, setSelectedSkillId] = useState('');
-  const [proficiencyLevel, setProficiencyLevel] = useState('EXPERT');
-  const [skillYears, setSkillYears] = useState('2');
+  const [proficiencyLevel, setProficiencyLevel] = useState('');
+  const [skillYears, setSkillYears] = useState('');
 
   // Step 3: Fee, Modes, Batches & Availability
   const [expectedFee, setExpectedFee] = useState(
@@ -507,6 +507,7 @@ export const TrainerOnboardingPopup: React.FC<TrainerOnboardingPopupProps> = ({
                   value={proficiencyLevel}
                   onChange={(e) => setProficiencyLevel(e.target.value)}
                   options={[
+                    { label: 'Select proficiency...', value: '' },
                     { label: 'Expert', value: 'EXPERT' },
                     { label: 'Advanced', value: 'ADVANCED' },
                     { label: 'Intermediate', value: 'INTERMEDIATE' },
@@ -517,6 +518,7 @@ export const TrainerOnboardingPopup: React.FC<TrainerOnboardingPopupProps> = ({
                   label="Years Teaching *"
                   type="number"
                   min={0}
+                  placeholder="e.g., 2"
                   value={skillYears}
                   onChange={(e) => setSkillYears(e.target.value)}
                 />
@@ -525,7 +527,7 @@ export const TrainerOnboardingPopup: React.FC<TrainerOnboardingPopupProps> = ({
                 size="sm"
                 icon={<Plus className="h-4 w-4" />}
                 loading={addSkillMutation.isPending}
-                disabled={!selectedSkillId}
+                disabled={!selectedSkillId || !proficiencyLevel || skillYears === ''}
                 onClick={() => addSkillMutation.mutate()}
               >
                 Add Skill
