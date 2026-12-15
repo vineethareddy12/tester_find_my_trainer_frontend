@@ -533,6 +533,7 @@ export const ApplicantBookingsPage: React.FC = () => {
           <Input
             label="New Preferred Date *"
             type="date"
+            min={new Date().toISOString().split('T')[0]}
             value={rescheduleDate}
             onChange={(e) => setRescheduleDate(e.target.value)}
           />

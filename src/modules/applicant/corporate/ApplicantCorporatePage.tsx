@@ -404,6 +404,7 @@ export const ApplicantCorporatePage: React.FC = () => {
               <Input
                 label="Preferred Start Date"
                 type="date"
+                min={new Date().toISOString().split('T')[0]}
                 required
                 value={form.preferredStartDate}
                 onChange={(e) => setForm({ ...form, preferredStartDate: e.target.value })}
@@ -411,6 +412,7 @@ export const ApplicantCorporatePage: React.FC = () => {
               <Input
                 label="Preferred End Date (Optional)"
                 type="date"
+                min={new Date().toISOString().split('T')[0]}
                 value={form.preferredEndDate}
                 onChange={(e) => setForm({ ...form, preferredEndDate: e.target.value })}
               />

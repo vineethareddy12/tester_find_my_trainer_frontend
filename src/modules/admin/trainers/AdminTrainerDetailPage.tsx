@@ -493,6 +493,7 @@ export const AdminTrainerDetailPage: React.FC = () => {
               />
               <input
                 type="datetime-local"
+                min={new Date().toISOString().slice(0, 16)}
                 aria-label="Interview date and time in your local timezone"
                 value={interviewScheduledAt}
                 onChange={(e) => setInterviewScheduledAt(e.target.value)}

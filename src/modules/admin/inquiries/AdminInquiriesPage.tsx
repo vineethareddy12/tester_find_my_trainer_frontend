@@ -193,7 +193,7 @@ export const AdminInquiriesPage: React.FC = () => {
           <div className="rounded-card border border-brand-border bg-white p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-brand-text">Client Submitted Details</h2>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <Badge variant={selected.source === 'TRAINER_BOOKING' ? 'brand' : 'neutral'}>
                   {selected.source === 'TRAINER_BOOKING' ? 'Trainer Booking Lead' : 'Contact Form'}
                 </Badge>
@@ -419,8 +419,8 @@ export const AdminInquiriesPage: React.FC = () => {
         ]}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="sm:col-span-2">
+      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+        <div className="flex-1">
           <SearchBar
             value={search}
             onChange={(val) => {
@@ -447,7 +447,7 @@ export const AdminInquiriesPage: React.FC = () => {
             ]}
           />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <input
             type="date"
             value={dateFilter}

@@ -72,6 +72,7 @@ export const AdminBookingSchedulePanel: React.FC<AdminBookingSchedulePanelProps>
           id="proposal-date"
           label="From date"
           type="date"
+          min={new Date().toISOString().split('T')[0]}
           value={date}
           onChange={(e) => {
             setDate(e.target.value);

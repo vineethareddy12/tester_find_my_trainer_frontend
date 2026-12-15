@@ -595,6 +595,7 @@ export const TrainerPublicDetailPage: React.FC<TrainerPublicDetailPageProps> = (
                 <Input
                   label="Preferred Start Date"
                   type="date"
+                  min={new Date().toISOString().split('T')[0]}
                   value={leadDate}
                   onChange={(e) => setLeadDate(e.target.value)}
                 />

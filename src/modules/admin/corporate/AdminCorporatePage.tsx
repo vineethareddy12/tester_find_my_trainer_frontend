@@ -660,6 +660,7 @@ export const AdminCorporatePage: React.FC = () => {
                   <Input
                     label="Valid Until"
                     type="date"
+                    min={new Date().toISOString().split('T')[0]}
                     value={quoteValidUntil}
                     onChange={(e) => setQuoteValidUntil(e.target.value)}
                   />
@@ -767,6 +768,7 @@ export const AdminCorporatePage: React.FC = () => {
                   <Input
                     label="Confirmed Date"
                     type="date"
+                    min={new Date().toISOString().split('T')[0]}
                     value={finalizeStartDate}
                     onChange={(e) => setFinalizeStartDate(e.target.value)}
                   />

@@ -357,6 +357,7 @@ export const TrainerBookingsPage: React.FC = () => {
                     <Input
                       label="Alternative Date *"
                       type="date"
+                      min={new Date().toISOString().split('T')[0]}
                       value={altDate}
                       onChange={(e) => setAltDate(e.target.value)}
                     />
