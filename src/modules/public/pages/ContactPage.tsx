@@ -126,10 +126,12 @@ export const ContactPage: React.FC = () => {
                 <Input
                   id="inquiry-phone" label="Phone Number"
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
                   required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 9876543210"
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                  placeholder="9876543210"
                 />
                 {isTeam ? (
                   <Select id="inquiry-type" label="Training Type" defaultValue="TEAM" options={[{ label: 'Team', value: 'TEAM' }]} />

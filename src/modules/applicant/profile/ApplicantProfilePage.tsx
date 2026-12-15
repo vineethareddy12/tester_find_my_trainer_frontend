@@ -70,6 +70,7 @@ export const ApplicantProfilePage: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['applicant', 'dashboard'] });
       setFormError(null);
       setSavedNotice('Applicant profile updated successfully.');
+      setTimeout(() => setSavedNotice(null), 4000);
     },
     onError: (err) => {
       setSavedNotice(null);

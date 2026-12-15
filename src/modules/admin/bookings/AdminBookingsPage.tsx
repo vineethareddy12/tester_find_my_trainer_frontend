@@ -905,7 +905,6 @@ export const AdminBookingsPage: React.FC = () => {
                         <Input
                           label="Date"
                           type="date"
-              min={new Date().toISOString().split('T')[0]}
                           min={new Date().toISOString().split('T')[0]}
                           value={confirmedDate}
                           onChange={(e) => setConfirmedDate(e.target.value)}

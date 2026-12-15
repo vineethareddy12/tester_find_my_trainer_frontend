@@ -70,8 +70,8 @@ export const TrainerOnboardingContactCard: React.FC<{ details: TrainerContactDet
               <p className="text-brand-muted">Email (read-only)</p>
               <p className="mt-1 break-words font-medium text-brand-text">{details.email}</p>
             </div>
-            <Input id={`${uid}-phone`} label="Phone number" type="tel" autoComplete="tel" required error={errors.phone}
-              value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} />
+            <Input id={`${uid}-phone`} label="Phone number" type="tel" inputMode="numeric" maxLength={10} autoComplete="tel" required error={errors.phone}
+              value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })} />
           </div>
           {save.error && <p role="alert" className="text-xs text-red-800">{getApiErrorMessage(save.error, 'Could not save contact details.')}</p>}
           <div className="flex flex-wrap justify-end gap-2">

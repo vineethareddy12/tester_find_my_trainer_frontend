@@ -546,9 +546,11 @@ export const TrainerPublicDetailPage: React.FC<TrainerPublicDetailPageProps> = (
                   label="Phone Number *"
                   required
                   type="tel"
-                  placeholder="e.g., +91 98765 43210"
+                  inputMode="numeric"
+                  maxLength={10}
+                  placeholder="9876543210"
                   value={leadPhone}
-                  onChange={(e) => setLeadPhone(e.target.value)}
+                  onChange={(e) => setLeadPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                 />
               </div>
 
