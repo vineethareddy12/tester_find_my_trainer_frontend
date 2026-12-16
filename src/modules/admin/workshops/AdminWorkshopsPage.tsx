@@ -39,6 +39,7 @@ export const AdminWorkshopsPage: React.FC = () => {
   const [curriculum, setCurriculum] = useState<CurriculumModule[]>([]);
   const [curriculumFileId, setCurriculumFileId] = useState<string | null>(null);
   const [uploadingPdf, setUploadingPdf] = useState(false);
+  const [extractingDoc, setExtractingDoc] = useState(false);
 
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [publishFilter, setPublishFilter] = useState<'ALL' | 'PUBLISHED' | 'DRAFT'>('ALL');
@@ -88,6 +89,45 @@ export const AdminWorkshopsPage: React.FC = () => {
       setCurriculumFileId(null);
     }
     setModalOpen(true);
+  };
+
+  const handleExtractFromDocument = async (file: File) => {
+    setExtractingDoc(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await apiClient.post<{
+        success: boolean;
+        data: {
+          title?: string;
+          category?: string;
+          duration?: string;
+          fee?: number | null;
+          upcomingDate?: string;
+          locationOrPlatform?: string;
+          shortDescription?: string;
+          fullDescription?: string;
+          curriculum?: CurriculumModule[];
+        };
+      }>('/admin/workshops/extract-document', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      const d = res.data.data;
+      if (d.title) setTitle(d.title);
+      if (d.category) setCategory(d.category);
+      if (d.duration) setDuration(d.duration);
+      if (d.fee !== null && d.fee !== undefined) setFee(String(d.fee));
+      if (d.upcomingDate) setUpcomingDate(d.upcomingDate);
+      if (d.locationOrPlatform) setLocationOrPlatform(d.locationOrPlatform);
+      if (d.shortDescription) setShortDescription(d.shortDescription);
+      if (d.fullDescription) setFullDescription(d.fullDescription);
+      if (d.curriculum && d.curriculum.length > 0) setCurriculum(d.curriculum);
+      showToast('Extracted workshop details & modules from document.', 'success');
+    } catch (err) {
+      showToast(getApiErrorMessage(err, 'Could not extract details from document.'), 'error');
+    } finally {
+      setExtractingDoc(false);
+    }
   };
 
   const handlePdfUpload = async (file: File) => {
@@ -220,8 +260,8 @@ export const AdminWorkshopsPage: React.FC = () => {
           {workshopsQuery.isLoading ? (
             <LoadingSkeleton rows={4} />
           ) : (workshopsQuery.data ?? []).filter((w) =>
-              publishFilter === 'ALL' ? true : publishFilter === 'PUBLISHED' ? w.isPublished : !w.isPublished
-            ).length === 0 ? (
+            publishFilter === 'ALL' ? true : publishFilter === 'PUBLISHED' ? w.isPublished : !w.isPublished
+          ).length === 0 ? (
             <EmptyState title="No workshops found" description="Try changing the filter or click Add Workshop." />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -230,40 +270,40 @@ export const AdminWorkshopsPage: React.FC = () => {
                   publishFilter === 'ALL' ? true : publishFilter === 'PUBLISHED' ? w.isPublished : !w.isPublished
                 )
                 .map((w) => (
-                <div key={w.id} className="rounded-card border border-brand-border bg-white p-5 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant={w.isPublished ? 'success' : 'neutral'}>
-                        {w.isPublished ? 'Published' : 'Draft'}
-                      </Badge>
-                      <Badge variant="brand">{w.category}</Badge>
-                      <Badge variant="neutral">{w.mode}</Badge>
+                  <div key={w.id} className="rounded-card border border-brand-border bg-white p-5 flex flex-col justify-between space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant={w.isPublished ? 'success' : 'neutral'}>
+                          {w.isPublished ? 'Published' : 'Draft'}
+                        </Badge>
+                        <Badge variant="brand">{w.category}</Badge>
+                        <Badge variant="neutral">{w.mode}</Badge>
+                      </div>
+                      <h3 className="text-base font-bold text-brand-text">{w.title}</h3>
+                      <p className="text-xs text-brand-muted line-clamp-3">{w.shortDescription}</p>
                     </div>
-                    <h3 className="text-base font-bold text-brand-text">{w.title}</h3>
-                    <p className="text-xs text-brand-muted line-clamp-3">{w.shortDescription}</p>
+                    <div className="space-y-3 pt-3 border-t border-brand-border">
+                      <div className="flex flex-wrap items-center justify-between text-xs text-brand-muted">
+                        <span>{w.duration} • {w.fee !== null ? formatCurrency(w.fee, w.currency) : 'Custom Fee'}</span>
+                        <span>{w._count?.inquiries ?? 0} inquiry(s)</span>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-end gap-2">
+                        <Button
+                          size="sm"
+                          variant={w.isPublished ? 'outline' : 'primary'}
+                          loading={togglePublishMutation.isPending}
+                          onClick={() => togglePublishMutation.mutate({ id: w.id, isPublished: !w.isPublished })}
+                        >
+                          {w.isPublished ? 'Unpublish' : 'Publish'}
+                        </Button>
+                        <Button size="sm" variant="outline" icon={<Edit2 className="h-3.5 w-3.5" />} onClick={() => openForm(w)}>
+                          Edit
+                        </Button>
+                        <Button size="sm" variant="danger" icon={<Trash2 className="h-3.5 w-3.5" />} onClick={() => deleteMutation.mutate(w.id)} />
+                      </div>
+                    </div>
                   </div>
-                  <div className="space-y-3 pt-3 border-t border-brand-border">
-                    <div className="flex flex-wrap items-center justify-between text-xs text-brand-muted">
-                      <span>{w.duration} • {w.fee !== null ? formatCurrency(w.fee, w.currency) : 'Custom Fee'}</span>
-                      <span>{w._count?.inquiries ?? 0} inquiry(s)</span>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-end gap-2">
-                      <Button
-                        size="sm"
-                        variant={w.isPublished ? 'outline' : 'primary'}
-                        loading={togglePublishMutation.isPending}
-                        onClick={() => togglePublishMutation.mutate({ id: w.id, isPublished: !w.isPublished })}
-                      >
-                        {w.isPublished ? 'Unpublish' : 'Publish'}
-                      </Button>
-                      <Button size="sm" variant="outline" icon={<Edit2 className="h-3.5 w-3.5" />} onClick={() => openForm(w)}>
-                        Edit
-                      </Button>
-                      <Button size="sm" variant="danger" icon={<Trash2 className="h-3.5 w-3.5" />} onClick={() => deleteMutation.mutate(w.id)} />
-                    </div>
-                  </div>
-                </div>
-              ))}
+                ))}
             </div>
           )}
         </div>
@@ -324,6 +364,25 @@ export const AdminWorkshopsPage: React.FC = () => {
         }
       >
         <div className="space-y-3 max-h-[70vh] overflow-y-auto pr-1">
+          <div className="rounded-control border border-dashed border-brand-primary/50 bg-brand-light/40 p-3 space-y-1.5">
+            <label className="text-xs font-semibold text-brand-primary flex items-center gap-1.5">
+              <FileText className="h-4 w-4" /> Auto-Fill from PDF or Document (Optional)
+            </label>
+            <p className="text-[11px] text-brand-muted">
+              Upload a `.pdf` or `.txt` syllabus to automatically extract title, duration, fee, description, and curriculum modules. You can still edit everything manually below.
+            </p>
+            <input
+              type="file"
+              accept=".pdf,.txt,.md,application/pdf,text/plain"
+              disabled={extractingDoc}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) void handleExtractFromDocument(file);
+              }}
+              className="text-xs pt-1"
+            />
+            {extractingDoc && <p className="text-xs text-brand-primary font-medium">Extracting content...</p>}
+          </div>
           <Input label="Workshop Title *" required value={title} onChange={(e) => setTitle(e.target.value)} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input label="Category *" placeholder="e.g., Cloud & DevOps" required value={category} onChange={(e) => setCategory(e.target.value)} />
