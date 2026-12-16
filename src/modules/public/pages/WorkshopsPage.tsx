@@ -43,7 +43,7 @@ export const WorkshopsPage: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <div className="w-full md:w-48">
+        <div className="w-full md:w-64 shrink-0">
           <Select
             label="Category"
             value={category}
@@ -51,7 +51,7 @@ export const WorkshopsPage: React.FC = () => {
             options={categories.map((c) => ({ label: c === 'ALL' ? 'All Categories' : c, value: c }))}
           />
         </div>
-        <div className="w-full md:w-44">
+        <div className="w-full md:w-36 shrink-0">
           <Select
             label="Mode"
             value={mode}
@@ -101,48 +101,54 @@ export const WorkshopsPage: React.FC = () => {
           {workshops.map((w) => (
             <div
               key={w.id}
-              className="rounded-card border border-brand-border bg-white p-5 flex flex-col justify-between space-y-4 hover:shadow-sm transition-shadow"
+              className="rounded-card border border-brand-border bg-white overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="brand">{w.category}</Badge>
-                  <Badge variant="neutral">{w.mode}</Badge>
+              <div className="h-1.5 w-full bg-brand-primary" />
+              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Badge variant="brand">{w.category}</Badge>
+                    <Badge variant="neutral">{w.mode}</Badge>
+                  </div>
+                  <h2 className="text-lg font-bold text-brand-text leading-snug">{w.title}</h2>
+                  <p className="text-xs text-brand-muted line-clamp-3 leading-relaxed">{w.shortDescription}</p>
+                  <div className="rounded-control bg-brand-light/40 border border-brand-border/60 p-3 space-y-1.5 text-xs text-brand-text">
+                    <p className="flex items-center gap-2">
+                      <Clock className="h-3.5 w-3.5 text-brand-primary shrink-0" />
+                      <span>{w.duration}</span>
+                    </p>
+                    {w.upcomingDate && (
+                      <p className="flex items-center gap-2">
+                        <Calendar className="h-3.5 w-3.5 text-brand-primary shrink-0" />
+                        <span>{new Date(w.upcomingDate).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</span>
+                      </p>
+                    )}
+                    {w.locationOrPlatform && (
+                      <p className="flex items-center gap-2">
+                        <MapPin className="h-3.5 w-3.5 text-brand-primary shrink-0" />
+                        <span className="truncate">{w.locationOrPlatform}</span>
+                      </p>
+                    )}
+                    {w.curriculumPdfUrl && (
+                      <p className="flex items-center gap-2 text-brand-primary font-medium">
+                        <FileText className="h-3.5 w-3.5 shrink-0" />
+                        <span>Curriculum PDF available</span>
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <h2 className="text-lg font-bold text-brand-text">{w.title}</h2>
-                <p className="text-xs text-brand-muted line-clamp-3">{w.shortDescription}</p>
-                <div className="space-y-1.5 text-xs text-brand-muted pt-1">
-                  <p className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-brand-primary" />
-                    {w.duration}
-                  </p>
-                  {w.upcomingDate && (
-                    <p className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-brand-primary" />
-                      {new Date(w.upcomingDate).toLocaleDateString('en-IN', { dateStyle: 'medium' })}
-                    </p>
-                  )}
-                  {w.locationOrPlatform && (
-                    <p className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-brand-primary" />
-                      {w.locationOrPlatform}
-                    </p>
-                  )}
-                  {w.curriculumPdfUrl && (
-                    <p className="flex items-center gap-1.5 text-brand-primary font-medium">
-                      <FileText className="h-3.5 w-3.5" />
-                      Curriculum PDF available
-                    </p>
-                  )}
-                </div>
-              </div>
 
-              <div className="pt-3 border-t border-brand-border flex items-center justify-between gap-2">
-                <span className="text-sm font-bold text-brand-text">
-                  {w.fee !== null ? formatCurrency(w.fee, w.currency) : 'Custom Pricing'}
-                </span>
-                <Link to={`/workshops/${w.slug}`}>
-                  <Button size="sm">View Full Details</Button>
-                </Link>
+                <div className="pt-3 border-t border-brand-border flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wide text-brand-muted">Fee</p>
+                    <span className="text-base font-bold text-brand-text">
+                      {w.fee !== null ? formatCurrency(w.fee, w.currency) : 'Custom Pricing'}
+                    </span>
+                  </div>
+                  <Link to={`/workshops/${w.slug}`}>
+                    <Button size="sm">View Full Details</Button>
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
