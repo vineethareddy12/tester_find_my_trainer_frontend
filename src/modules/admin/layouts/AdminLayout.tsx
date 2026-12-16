@@ -29,6 +29,7 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
   { label: 'Trainer Management', to: '/admin/trainers', icon: <GraduationCap className="h-4 w-4" />, section: 'Operations', permission: 'admin.trainers.view' },
   { label: 'Interviews', to: '/admin/interviews', icon: <Calendar className="h-4 w-4" />, section: 'Operations', permission: 'admin.trainers.view' },
   { label: 'Training Management', to: '/admin/training', icon: <BookOpen className="h-4 w-4" />, section: 'Operations', permission: 'admin.training.manage' },
+  { label: 'Workshops', to: '/admin/workshops', icon: <BookOpen className="h-4 w-4" />, section: 'Operations', permission: 'admin.training.manage' },
   { label: 'Bookings Management', to: '/admin/bookings', icon: <CalendarCheck className="h-4 w-4" />, section: 'Operations', permission: 'admin.bookings.view' },
   { label: 'Public Inquiries', to: '/admin/inquiries', icon: <Inbox className="h-4 w-4" />, section: 'Operations', permission: 'admin.inquiries.view' },
   { label: 'Payments', to: '/admin/payments', icon: <Building2 className="h-4 w-4" />, section: 'Operations', permission: 'admin.corporate.manage' },

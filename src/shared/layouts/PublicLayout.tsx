@@ -8,7 +8,7 @@ import '../styles/public.css';
 const publicLinks = [
   { label: 'Find Trainers', to: '/trainers' },
   { label: 'Skill Demos', to: '/demos' },
-  { label: 'Team Training', to: '/#team-training' },
+  { label: 'Workshops', to: '/workshops' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];

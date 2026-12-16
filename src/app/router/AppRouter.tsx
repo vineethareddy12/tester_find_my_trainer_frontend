@@ -7,6 +7,9 @@ import { AdminBookingsPage } from '../../modules/admin/bookings/AdminBookingsPag
 import { AdminCorporatePage } from '../../modules/admin/corporate/AdminCorporatePage';
 import { AdminDashboardPage } from '../../modules/admin/dashboard/AdminDashboardPage';
 import { AdminInquiriesPage } from '../../modules/admin/inquiries/AdminInquiriesPage';
+import { AdminWorkshopsPage } from '../../modules/admin/workshops/AdminWorkshopsPage';
+import { WorkshopsPage } from '../../modules/public/pages/WorkshopsPage';
+import { WorkshopDetailPage } from '../../modules/public/pages/WorkshopDetailPage';
 import { AdminLayout } from '../../modules/admin/layouts/AdminLayout';
 import { AdminNotificationsPage } from '../../modules/admin/notifications/AdminNotificationsPage';
 import { AdminReportsPage } from '../../modules/admin/reports/AdminReportsPage';
@@ -106,6 +109,8 @@ export const AppRouter: React.FC = () => {
           <Route path="/trainers/compare" element={<CompareTrainersPage />} />
           <Route path="/trainers/:id" element={<TrainerPublicDetailPage />} />
           <Route path="/demos" element={<PublicDemosPage />} />
+          <Route path="/workshops" element={<WorkshopsPage />} />
+          <Route path="/workshops/:slug" element={<WorkshopDetailPage />} />
           <Route path="/corporate-training" element={<Navigate to="/#team-training" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -180,6 +185,14 @@ export const AppRouter: React.FC = () => {
                 element={
                   <PermissionGuard permission="admin.training.manage" showDenied>
                     <AdminTrainingPage />
+                  </PermissionGuard>
+                }
+              />
+              <Route
+                path="workshops"
+                element={
+                  <PermissionGuard permission="admin.training.manage" showDenied>
+                    <AdminWorkshopsPage />
                   </PermissionGuard>
                 }
               />
