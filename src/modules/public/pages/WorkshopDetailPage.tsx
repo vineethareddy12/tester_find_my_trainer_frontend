@@ -83,6 +83,9 @@ export const WorkshopDetailPage: React.FC = () => {
             <p className="text-sm text-brand-muted leading-relaxed">
               {workshop.fullDescription || workshop.shortDescription}
             </p>
+            <div className="rounded-control border border-brand-primary/30 bg-brand-light/60 px-4 py-2.5 text-xs text-brand-text">
+              <strong className="text-brand-primary">Customizable Workshop:</strong> Course curriculum, training hours, schedule, and delivery mode can be customized to fit your individual or team requirements.
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-brand-text">
               <div className="rounded-control bg-brand-light/40 border border-brand-border p-3 flex items-center gap-2">

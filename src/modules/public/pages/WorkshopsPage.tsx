@@ -109,6 +109,7 @@ export const WorkshopsPage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Badge variant="brand">{w.category}</Badge>
                     <Badge variant="neutral">{w.mode}</Badge>
+                    <Badge variant="success">Customizable</Badge>
                   </div>
                   <h2 className="text-lg font-bold text-brand-text leading-snug">{w.title}</h2>
                   <p className="text-xs text-brand-muted line-clamp-3 leading-relaxed">{w.shortDescription}</p>
